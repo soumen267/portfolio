@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soumen Das — Full Stack & Generative AI Engineer</title>
+<meta name="description" content="Soumen Das — Full Stack Engineer specializing in Generative AI: RAG, LLM applications and agentic AI with Python, FastAPI, LangChain and LangGraph. Based in Kolkata, India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c2410c%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Georgia,serif%27%3ESD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Soumen Das</a>
+  <ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="eyebrow">Kolkata, India · Full Stack Engineer · Generative AI</div>
+  <h1>I build <em>RAG</em> and LLM applications that are measured, not just demoed.</h1>
+  <p class="lede">Full Stack Engineer with 5+ years in software development and 15+ years of professional experience. I specialize in retrieval-augmented generation, LLM-powered APIs and agentic workflows with Python, FastAPI, LangChain and LangGraph, on top of a solid Laravel, Node.js and database foundation.</p>
+  <div class="cta">
+    <a class="btn primary" href="#projects">See my work</a>
+    <a class="btn" href="https://github.com/soumen267">GitHub</a>
+    <a class="btn" href="https://linkedin.com/in/soumen-das-3382bb1aa">LinkedIn</a>
+  </div>
+  <div class="facts">
+    <div><b>100%</b><span>Hit@1 on my RAG benchmark</span></div>
+    <div><b>5+</b><span>years in software development</span></div>
+    <div><b>15+</b><span>years professional experience</span></div>
+  </div>
+</div></header>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sub">Selected work in generative AI and full stack development.</p>
+
+  <div class="card feature" id="agentic-support-assistant">
+    <span class="tag">Agent · MCP · Human in the loop</span>
+    <h3>Agentic Support Assistant</h3>
+    <p>An AI support agent that answers questions from a company knowledge base and manages customer records. A LangGraph agent calls tools on a TypeScript MCP server, which asks the Corrective RAG Assistant (below) for answers. Every change to a customer waits for a person to approve it.</p>
+    <figure class="demo">
+      <img src="demo.gif" width="960" height="540" loading="lazy" alt="Demo of the support agent: it looks up a customer, answers a PHP question with a cited source and a grounded badge, then pauses a delete request for approval, which is declined.">
+      <figcaption>55-second demo recorded from the real app: a lookup, a cited answer, and a delete that waits for approval. Model waits are cut.</figcaption>
+    </figure>
+    <div class="metrics">
+      <div class="metric"><b>21/21</b><span>tasks where the approval gate held, in a live eval</span></div>
+      <div class="metric"><b>0</b><span>unapproved writes</span></div>
+      <div class="metric"><b>252</b><span>automated tests across three services</span></div>
+    </div>
+    <ul>
+      <li>Guardrails in code, not just the prompt: LangGraph <code>interrupt()</code> pauses every write for approval, and writes to customer IDs nobody looked up are blocked before a person is asked.</li>
+      <li>When a tool fails, the agent reports the error itself instead of letting the model answer from memory.</li>
+      <li>MCP tools are registered per API-key scope, so a read-only key never sees <code>delete_customer</code>; every write is audit-logged.</li>
+      <li>Browser UI with approve/decline cards, cited sources and groundedness badges; CI runs each project's tests.</li>
+    </ul>
+    <div class="stack"><span>Python</span><span>LangGraph</span><span>MCP</span><span>TypeScript</span><span>Node.js</span><span>FastAPI</span><span>MySQL</span><span>Ollama · Llama 3.2</span><span>Playwright</span><span>pytest</span><span>Vitest</span><span>GitHub Actions</span></div>
+    <div class="links"><a href="https://github.com/soumen267/agentic-support-assistant">View on GitHub →</a></div>
+  </div>
+
+  <div class="card feature">
+    <span class="tag">In deployment to AWS</span>
+    <h3>Corrective RAG Assistant</h3>
+    <p>A full-stack RAG application for question answering over private documents, with per-user knowledge bases and JWT authentication. It answers with citations, and grades its own retrieval: when the retrieved context isn't relevant, the LLM rewrites the query and retries.</p>
+    <div class="metrics">
+      <div class="metric"><b>100%</b><span>Hit@1, hybrid search + reranking</span></div>
+      <div class="metric"><b>92.5%</b><span>Hit@1, vector-only baseline</span></div>
+    </div>
+    <ul>
+      <li>Hybrid retrieval: vector search plus BM25, merged with Reciprocal Rank Fusion.</li>
+      <li>Cross-encoder reranking, LLM relevance grading, query rewrite and retry.</li>
+      <li>Retrieval quality measured on a labeled benchmark rather than judged by eye.</li>
+      <li>pytest suite with GitHub Actions CI; currently being deployed to AWS.</li>
+    </ul>
+    <div class="stack"><span>Python</span><span>FastAPI</span><span>LangChain</span><span>LangGraph</span><span>Chroma</span><span>BM25</span><span>SentenceTransformers</span><span>Ollama · Llama 3.2</span><span>MySQL</span><span>JWT</span><span>pytest</span><span>GitHub Actions</span></div>
+    <div class="links"><a href="https://github.com/soumen267/corrective-rag-assistant">View on GitHub →</a></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>AI-Powered API Intelligence Platform</h3>
+      <p>A monitoring and analysis layer over Sticky.io and Konnective integrations, built with Python and FastAPI.</p>
+      <div class="stack"><span>Python</span><span>FastAPI</span><span>Sticky.io</span><span>Konnective</span></div>
+    </div>
+    <div class="card">
+      <h3>AI Knowledge Assistant</h3>
+      <p>RAG assistant covering document ingestion, text chunking and semantic similarity search, running on Ollama-hosted LLMs with a vector database.</p>
+      <div class="stack"><span>RAG</span><span>Embeddings</span><span>Vector DB</span><span>Ollama</span></div>
+    </div>
+    <div class="card">
+      <span class="tag">Dashboards</span>
+      <h3>Voluum Campaign Operations Dashboard</h3>
+      <p>Campaign operations dashboard built with Python, Django and MySQL.</p>
+      <div class="stack"><span>Python</span><span>Django</span><span>MySQL</span></div>
+    </div>
+    <div class="card">
+      <span class="tag">E-commerce</span>
+      <h3>Client Analytics Dashboard &amp; Custom Sticky CRM</h3>
+      <p>Analytics and CRM tooling for client e-commerce platforms, with Everflow affiliate tracking.</p>
+      <div class="stack"><span>Laravel</span><span>Shopify</span><span>Everflow</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="sub">From e-publishing production to generative AI engineering.</p>
+  <ul class="tl">
+    <li class="now"><div class="when">Jun 2022 — Present</div><h3>Senior Web Engineer, AI / LLM Development <span class="co">· CodeClouds IT Solutions</span></h3>
+      <ul>
+        <li>Designed and built an AI knowledge assistant using RAG, embeddings and a vector database with Ollama-hosted LLMs, covering ingestion, chunking and semantic search.</li>
+        <li>Developed FastAPI microservices that expose LLM features to internal and client apps, integrated with Laravel and Node.js systems over REST and containerized with Docker.</li>
+        <li>Built an AI-powered API intelligence layer that monitors and analyzes Sticky.io and Konnective integrations.</li>
+        <li>Delivered Shopify storefront customization, Klaviyo automation, CRM integrations, payment gateway customization and Laravel performance dashboards.</li>
+      </ul></li>
+    <li><div class="when">Sep 2021 — Jun 2022</div><h3>Trainee Web Developer <span class="co">· Envertis Infosoft</span></h3>
+      <ul>
+        <li>Developed and launched 5+ responsive websites, improving client engagement by 30%.</li>
+        <li>Reduced page load times by 40% through front-end performance optimization.</li>
+      </ul></li>
+    <li><div class="when">2013 — 2021</div><h3>Project Coordinator <span class="co">· Learning Spiral Pvt. Ltd.</span></h3>
+      <p>Led production planning, client communication and delivery for XML/HTML e-publishing projects, including development of file-tagging applications.</p></li>
+    <li><div class="when">2009 — 2013</div><h3>Team Leader <span class="co">· Technofunda Infotech</span></h3>
+      <p>Led a production team delivering XML and e-publishing projects; managed workflows and client deliverables.</p></li>
+    <li><div class="when">2007 — 2009</div><h3>XML / E-Publishing Executive <span class="co">· I-Connect</span></h3>
+      <p>Prepared and tagged XML/HTML content for e-publishing production.</p></li>
+  </ul>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="sub">What I build with.</p>
+  <div class="skills">
+    <div><h3>Generative AI</h3><div class="chips hl"><span>LLMs</span><span>RAG</span><span>Agentic AI</span><span>LangChain</span><span>LangGraph</span><span>Prompt Engineering</span><span>Embeddings</span><span>SentenceTransformers</span><span>Chroma</span><span>Hybrid Search (BM25)</span><span>Reciprocal Rank Fusion</span><span>Reranking</span><span>LLM Evaluation</span><span>Ollama</span><span>Llama 3.2</span></div></div>
+    <div><h3>Languages &amp; Frameworks</h3><div class="chips"><span>Python</span><span>FastAPI</span><span>Django</span><span>PHP</span><span>Laravel</span><span>Node.js</span><span>Express.js</span><span>JavaScript (ES6+)</span><span>React</span><span>HTML</span><span>CSS</span></div></div>
+    <div><h3>Databases &amp; APIs</h3><div class="chips"><span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span><span>REST APIs</span><span>Third-party integrations</span><span>JWT Auth</span></div></div>
+    <div><h3>DevOps &amp; Tools</h3><div class="chips"><span>Docker</span><span>Git</span><span>GitHub</span><span>GitHub Actions (CI)</span><span>pytest</span><span>Linux</span></div></div>
+    <div><h3>Platforms</h3><div class="chips"><span>Shopify</span><span>Klaviyo</span><span>Sticky.io</span><span>Konnective</span><span>Everflow</span></div></div>
+    <div><h3>Professional</h3><div class="chips"><span>Client Communication</span><span>Team Leadership</span><span>Project Coordination</span><span>Production Planning</span></div></div>
+  </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <h2>Education &amp; Certifications</h2>
+  <p class="sub">&nbsp;</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">Education</h3>
+      <ul>
+        <li><b>MCA</b>, Sikkim Manipal University, 2018</li>
+        <li><b>B.Com (Accounts)</b>, Behala College of Commerce</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Certifications</h3>
+      <ul>
+        <li>Full Stack Generative and Agentic AI with Python, Udemy, 2026</li>
+        <li>Laravel: The Complete Guide, Udemy, 2026</li>
+        <li>Node.js, Express, MongoDB &amp; More, Udemy, 2025</li>
+        <li>Docker for the Absolute Beginner, Udemy, 2025</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:22px;color:var(--muted);font-size:15px">Languages: Bengali (native), Hindi (fluent), English (fluent)</p>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Let's talk</h2>
+  <p>I'm open to Generative AI and full stack engineering roles. The quickest way to reach me is email.</p>
+  <div class="cta">
+    <a class="btn primary" href="mailto:soumen8412@gmail.com">soumen8412@gmail.com</a>
+    <a class="btn" href="https://linkedin.com/in/soumen-das-3382bb1aa">LinkedIn</a>
+    <a class="btn" href="https://github.com/soumen267">GitHub</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Soumen Das · Kolkata, India</div></footer>
+</body>
+</html>
