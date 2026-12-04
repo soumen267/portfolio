@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soumen Das — Full Stack & Generative AI Engineer</title>
 <meta name="description" content="Soumen Das — Full Stack Engineer specializing in Generative AI: RAG, LLM applications and agentic AI with Python, FastAPI, LangChain and LangGraph. Based in Kolkata, India.">
+<meta property="og:title" content="Soumen Das — Full Stack & Generative AI Engineer">
+<meta property="og:description" content="RAG and agentic AI applications that are measured, not just demoed. Python, FastAPI, LangGraph, MCP.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -12,6 +15,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#projects">Skip to projects</a>
 <nav><div class="wrap">
   <a class="logo" href="#top">Soumen Das</a>
   <ul>
@@ -19,22 +23,42 @@
     <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a class="nav-cta" href="Soumen-Das-Resume.pdf">Resume</a></li>
   </ul>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <div class="eyebrow">Kolkata, India · Full Stack Engineer · Generative AI</div>
-  <h1>I build <em>RAG</em> and LLM applications that are measured, not just demoed.</h1>
-  <p class="lede">Full Stack Engineer with 5+ years in software development and 15+ years of professional experience. I specialize in retrieval-augmented generation, LLM-powered APIs and agentic workflows with Python, FastAPI, LangChain and LangGraph, on top of a solid Laravel, Node.js and database foundation.</p>
-  <div class="cta">
-    <a class="btn primary" href="#projects">See my work</a>
-    <a class="btn" href="https://github.com/soumen267">GitHub</a>
-    <a class="btn" href="https://linkedin.com/in/soumen-das-3382bb1aa">LinkedIn</a>
+<header class="hero" id="top"><div class="wrap hero-grid">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="dot"></span>Open to Generative AI &amp; full stack roles · Kolkata, India</div>
+    <h1>I build <em>RAG</em> and agentic AI applications that are measured, not just demoed.</h1>
+    <p class="lede">Full Stack Engineer with 5+ years in software development, following 14 years in e-publishing production and team leadership. I work with Python, FastAPI, LangChain and LangGraph, on top of a solid Laravel, Node.js and database foundation.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See my work</a>
+      <a class="btn" href="Soumen-Das-Resume.pdf">Download resume</a>
+      <a class="btn" href="https://github.com/soumen267">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/soumen-das-3382bb1aa">LinkedIn</a>
+    </div>
   </div>
+
+  <div class="term-wrap">
+    <div class="term" role="region" aria-label="Interactive simulation of the support agent's approval flow">
+      <div class="term-bar">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="term-title">support-agent · approval gate</span>
+        <button class="replay" id="replay" type="button" aria-label="Replay simulation">↻ replay</button>
+      </div>
+      <div class="term-body" id="trace" aria-live="polite"></div>
+    </div>
+    <p class="term-note">Illustrative simulation of the agent's real flow. The recorded demo is below.</p>
+  </div>
+</div>
+
+<div class="wrap">
   <div class="facts">
-    <div><b>100%</b><span>Hit@1 on my RAG benchmark</span></div>
+    <div><b>100%</b><span>Hit@1 on my 40-question RAG benchmark</span></div>
+    <div><b>0</b><span>unapproved writes in a 21-task live agent eval</span></div>
     <div><b>5+</b><span>years in software development</span></div>
-    <div><b>15+</b><span>years professional experience</span></div>
+    <div><b>14</b><span>years in e-publishing before software</span></div>
   </div>
 </div></header>
 
@@ -43,7 +67,7 @@
   <p class="sub">Selected work in generative AI and full stack development.</p>
 
   <div class="card feature" id="agentic-support-assistant">
-    <span class="tag">Agent · MCP · Human in the loop</span>
+    <span class="tag">Agent · MCP · Human in the loop · Personal project</span>
     <h3>Agentic Support Assistant</h3>
     <p>An AI support agent that answers questions from a company knowledge base and manages customer records. A LangGraph agent calls tools on a TypeScript MCP server, which asks the Corrective RAG Assistant (below) for answers. Every change to a customer waits for a person to approve it.</p>
     <figure class="demo">
@@ -53,7 +77,7 @@
     <div class="metrics">
       <div class="metric"><b>21/21</b><span>tasks where the approval gate held, in a live eval</span></div>
       <div class="metric"><b>0</b><span>unapproved writes</span></div>
-      <div class="metric"><b>252</b><span>automated tests across three services</span></div>
+      <div class="metric"><b>15/21</b><span>tasks passed end to end with a local 3B model; failures documented in the repo</span></div>
     </div>
     <ul>
       <li>Guardrails in code, not just the prompt: LangGraph <code>interrupt()</code> pauses every write for approval, and writes to customer IDs nobody looked up are blocked before a person is asked.</li>
@@ -66,20 +90,26 @@
   </div>
 
   <div class="card feature">
-    <span class="tag">In deployment to AWS</span>
+    <span class="tag">Deployed on AWS</span>
     <h3>Corrective RAG Assistant</h3>
     <p>A full-stack RAG application for question answering over private documents, with per-user knowledge bases and JWT authentication. It answers with citations, and grades its own retrieval: when the retrieved context isn't relevant, the LLM rewrites the query and retries.</p>
-    <div class="metrics">
-      <div class="metric"><b>100%</b><span>Hit@1, hybrid search + reranking</span></div>
-      <div class="metric"><b>92.5%</b><span>Hit@1, vector-only baseline</span></div>
+
+    <div class="chart" id="chart" role="img" aria-label="Hit@1 by retrieval strategy: vector only with distance cutoff 52.5%, vector only 92.5%, hybrid 97.5%, hybrid plus reranking 100%">
+      <div class="chart-head">Hit@1 by retrieval strategy · 40 in-scope questions</div>
+      <div class="bar" style="--v:52.5"><span class="lab">Vector only (production cutoff)</span><span class="track"><i></i></span><b>52.5%</b></div>
+      <div class="bar" style="--v:92.5"><span class="lab">Vector only (no cutoff)</span><span class="track"><i></i></span><b>92.5%</b></div>
+      <div class="bar" style="--v:97.5"><span class="lab">Hybrid (vector + BM25 + RRF)</span><span class="track"><i></i></span><b>97.5%</b></div>
+      <div class="bar top" style="--v:100"><span class="lab">Hybrid + cross-encoder rerank</span><span class="track"><i></i></span><b>100%</b></div>
+      <p class="chart-note">Small corpus (16 documents) with questions written alongside it, so treat the gaps as indicative.</p>
     </div>
+
     <ul>
       <li>Hybrid retrieval: vector search plus BM25, merged with Reciprocal Rank Fusion.</li>
       <li>Cross-encoder reranking, LLM relevance grading, query rewrite and retry.</li>
-      <li>Retrieval quality measured on a labeled benchmark rather than judged by eye.</li>
-      <li>pytest suite with GitHub Actions CI; currently being deployed to AWS.</li>
+      <li>Retrieval quality measured on a 40-question labeled benchmark rather than judged by eye.</li>
+      <li>Deployed on AWS: Ubuntu EC2 behind an Nginx reverse proxy with HTTPS, with a pytest suite and a GitHub Actions pipeline that deploys on every passing push using an IAM role (no stored AWS keys).</li>
     </ul>
-    <div class="stack"><span>Python</span><span>FastAPI</span><span>LangChain</span><span>LangGraph</span><span>Chroma</span><span>BM25</span><span>SentenceTransformers</span><span>Ollama · Llama 3.2</span><span>MySQL</span><span>JWT</span><span>pytest</span><span>GitHub Actions</span></div>
+    <div class="stack"><span>Python</span><span>FastAPI</span><span>LangChain</span><span>LangGraph</span><span>Chroma</span><span>BM25</span><span>SentenceTransformers</span><span>Ollama · Llama 3.2</span><span>MySQL</span><span>JWT</span><span>Amazon Bedrock</span><span>AWS EC2</span><span>Nginx</span><span>pytest</span><span>GitHub Actions</span></div>
     <div class="links"><a href="https://github.com/soumen267/corrective-rag-assistant">View on GitHub →</a></div>
   </div>
 
@@ -149,26 +179,27 @@
 
 <section id="education"><div class="wrap">
   <h2>Education &amp; Certifications</h2>
-  <p class="sub">&nbsp;</p>
+  <p class="sub">Education, certifications and languages.</p>
   <div class="grid2">
     <div class="card">
       <h3 style="margin-top:0">Education</h3>
       <ul>
         <li><b>MCA</b>, Sikkim Manipal University, 2018</li>
-        <li><b>B.Com (Accounts)</b>, Behala College of Commerce</li>
+        <li><b>B.Com (Accounts)</b>, Behala College of Commerce, 2005</li>
       </ul>
     </div>
     <div class="card">
       <h3 style="margin-top:0">Certifications</h3>
       <ul>
-        <li>Full Stack Generative and Agentic AI with Python, Udemy, 2026</li>
-        <li>Laravel: The Complete Guide, Udemy, 2026</li>
-        <li>Node.js, Express, MongoDB &amp; More, Udemy, 2025</li>
-        <li>Docker for the Absolute Beginner, Udemy, 2025</li>
+        <li>Full Stack Generative and Agentic AI with Python, Udemy, May 2026</li>
+        <li>Docker for the Absolute Beginner: Hands-On DevOps, Udemy, Aug 2025</li>
+        <li>Node.js, Express, MongoDB &amp; More: The Complete Bootcamp, Udemy, Jul 2025</li>
+        <li>Laravel: The Complete Guide, From Beginner to Advance, Udemy, Jan 2026</li>
+        <li>PHP Web Development Course, Precise HRD Services and Training, Jan 2019</li>
       </ul>
     </div>
   </div>
-  <p style="margin-top:22px;color:var(--muted);font-size:15px">Languages: Bengali (native), Hindi (fluent), English (fluent)</p>
+  <p class="langs">Languages: Bengali (native), Hindi (fluent), English (fluent)</p>
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap">
@@ -176,11 +207,13 @@
   <p>I'm open to Generative AI and full stack engineering roles. The quickest way to reach me is email.</p>
   <div class="cta">
     <a class="btn primary" href="mailto:soumen8412@gmail.com">soumen8412@gmail.com</a>
+    <a class="btn" href="Soumen-Das-Resume.pdf">Download resume</a>
     <a class="btn" href="https://linkedin.com/in/soumen-das-3382bb1aa">LinkedIn</a>
     <a class="btn" href="https://github.com/soumen267">GitHub</a>
   </div>
 </div></section>
 
 <footer><div class="wrap">© 2026 Soumen Das · Kolkata, India</div></footer>
+<script src="script.js"></script>
 </body>
 </html>
